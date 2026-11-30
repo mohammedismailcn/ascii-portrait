@@ -1,0 +1,110 @@
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html, body {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background-color: #000000;
+  user-select: none;
+  -webkit-user-select: none;
+  touch-action: none;
+}
+
+#wallpaper {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  display: block;
+  background-color: #000000;
+}
+
+.controls {
+  position: fixed;
+  left: 18px;
+  bottom: 18px;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  opacity: 0.35;
+  transition: opacity 0.25s ease;
+  font-family: "SF Mono", "Menlo", "Consolas", monospace;
+}
+
+.controls:hover,
+.controls:focus-within {
+  opacity: 1;
+}
+
+.controls button {
+  appearance: none;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  background: rgba(12, 12, 14, 0.78);
+  color: #e6ecf5;
+  font-family: inherit;
+  font-size: 12px;
+  letter-spacing: 0.03em;
+  padding: 7px 12px;
+  border-radius: 999px;
+  cursor: pointer;
+  backdrop-filter: blur(8px);
+  transition: background 0.2s ease, border-color 0.2s ease, transform 0.15s ease;
+}
+
+.controls button:hover {
+  background: rgba(34, 38, 46, 0.92);
+  border-color: rgba(255, 255, 255, 0.5);
+}
+
+.controls button:active {
+  transform: scale(0.97);
+}
+
+.status-pill {
+  font-size: 11px;
+  color: rgba(230, 236, 245, 0.85);
+  background: rgba(12, 12, 14, 0.78);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  padding: 5px 10px;
+  border-radius: 999px;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.25s ease;
+}
+
+.status-pill.visible {
+  opacity: 1;
+}
+
+.drop-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(0, 0, 0, 0.72);
+  backdrop-filter: blur(4px);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s ease;
+}
+
+.drop-overlay.active {
+  opacity: 1;
+}
+
+.drop-card {
+  font-family: "SF Mono", "Menlo", "Consolas", monospace;
+  font-size: 15px;
+  color: #f0f4fa;
+  padding: 22px 32px;
+  border: 1px dashed rgba(255, 255, 255, 0.45);
+  border-radius: 14px;
+  background: rgba(15, 16, 20, 0.85);
+}
